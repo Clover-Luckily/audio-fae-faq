@@ -35,10 +35,13 @@ markdown_extensions:
 # 侧边导航目录，在这里新增FAQ
 nav:
   - 首页: index.md
-  - 上电/POP声: pop-noise.md
-  - I2S/PCM时序: i2s-clock.md
-  - 录音杂音底噪: record-noise.md
+  - 播放问题:
+    - 上电/POP声: play/pop-noise.md
+    - I2S/PCM时序: play/i2s-clock.md
+  - 录音问题:
+    - 录音杂音底噪: record/record-noise.md
   - ALSA驱动问题: alsa-probe.md
+  - Test: test.md
 
 plugins:
   - search
