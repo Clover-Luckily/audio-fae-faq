@@ -1,0 +1,44 @@
+site_name: 音频驱动调试FAQ
+site_description: 音频Codec、I2S、录音杂音、POP声等客户自助排查文档
+site_author: 音频FAE
+# 网页链接前缀，仓库名和这里一致
+site_url: https://你的github用户名.github.io/audio-fae-faq/
+
+theme:
+  name: material
+  language: zh
+  features:
+    - navigation.tabs
+    - navigation.sections
+    - search.suggest
+    - search.highlight
+  palette:
+    - scheme: default
+      primary: blue
+      accent: blue
+
+# 开启Mermaid流程图、代码块、表格
+markdown_extensions:
+  - toc:
+      permalink: true
+  - pymdownx.highlight:
+      anchor_linenums: true
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
+  - pymdownx.inlinehilite
+  - pymdownx.snippets
+  - pymdownx.details
+
+# 侧边导航目录，在这里新增FAQ
+nav:
+  - 首页: index.md
+  - 上电/POP声: pop-noise.md
+  - I2S/PCM时序: i2s-clock.md
+  - 录音杂音底噪: record-noise.md
+  - ALSA驱动问题: alsa-probe.md
+
+plugins:
+  - search
