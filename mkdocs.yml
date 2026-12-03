@@ -1,4 +1,4 @@
-site_name: 晶益微音频驱动调试FAQ                                   # 页面标题栏、导航栏左上角；浏览器 tab 标题
+site_name: 晶益微音频驱动调试自助平台                                # 页面标题栏、导航栏左上角；浏览器 tab 标题
 site_description: 晶益微音频驱动调试客户自助排查文档                  # 站点描述
 site_author: clover-luckily                                     # 作者
 site_url: https://clover-luckily.github.io/audio-fae-faq/       # 站点规范根地址
@@ -37,7 +37,7 @@ markdown_extensions:
   - pymdownx.inlinehilite   # 行内代码高亮
   - pymdownx.snippets       # 片段引入。可以在 md 文件里导入别的文件内容，适合复用公共片段
   - pymdownx.details        # 折叠提示块
-  #- admonition              # 提示块 note/warning/info
+  - admonition              # 提示块 note/warning/info
 
 # 侧边导航目录，在这里新增FAQ
 nav:

@@ -1,17 +1,18 @@
-# Welcome to MkDocs
+# 欢迎使用晶益微音频驱动调试 FAQ 自助平台
 
-For full documentation visit [mkdocs.org](https://www.mkdocs.org).
+!!! info "平台说明"
+    本平台汇集了晶益微全系列音频产品在客户开发、调试阶段的常见问题，针对各类故障现象梳理潜在诱因，并提供清晰、可落地的排查思路与标准化操作步骤，助力研发人员独立开展音频问题定位与调试，提升问题处理效率。
 
-## Commands
+!!! tip "使用指引"
+    - 🔍 **搜索**：页面顶部搜索框，输入故障关键词快速定位对应方案；
+    - 📑 **导航**：使用顶部标签栏、侧边目录，按分类浏览播放、录音、ALSA 驱动等相关问题；
+    - 📝 **排查顺序**：优先对照现象描述，按平台给出的步骤依次验证，不要跳过关键检查项。
 
-* `mkdocs new [dir-name]` - Create a new project.
-* `mkdocs serve` - Start the live-reloading docs server.
-* `mkdocs build` - Build the documentation site.
-* `mkdocs -h` - Print help message and exit.
+!!! warning "技术支持提示"
+    若您遇到的故障未在本平台中收录，或是按照平台步骤排查后问题依旧无法解决，请及时联系晶益微技术支持团队，我们将为您提供后续专业技术协助。
 
-## Project layout
-
-    mkdocs.yml    # The configuration file.
-    docs/
-        index.md  # The documentation homepage.
-        ...       # Other markdown pages, images and other files.
+!!! note "联系我们"
+    - 官网：<https://www.amplore.com>
+    - 地址：广东省珠海市香洲区前山凤山科技园1栋605
+    - 电话：0756-8656837
+    - 邮箱：info@amplore.com
