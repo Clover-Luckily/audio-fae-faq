@@ -1,47 +1,57 @@
-site_name: 音频驱动调试FAQ
-site_description: 音频Codec、I2S、录音杂音、POP声等客户自助排查文档
-site_author: 音频FAE
-# 网页链接前缀，仓库名和这里一致
-site_url: https://你的github用户名.github.io/audio-fae-faq/
+site_name: 晶益微音频驱动调试FAQ                                   # 页面标题栏、导航栏左上角；浏览器 tab 标题
+site_description: 晶益微音频驱动调试客户自助排查文档                  # 站点描述
+site_author: clover-luckily                                     # 作者
+site_url: https://clover-luckily.github.io/audio-fae-faq/       # 站点规范根地址
+copyright: Copyright © 2024 by AMPLORE. All rights reserved     # 版权文字
 
 theme:
-  name: material
-  language: zh
-  features:
-    - navigation.tabs
-    - navigation.sections
-    - search.suggest
-    - search.highlight
-  palette:
-    - scheme: default
-      primary: blue
-      accent: blue
+  name: material            # 主题：material/readthedocs/mkdocs
+  logo: img/logo.png        # 导航栏左上角 logo
+  favicon: img/favicon.ico  # 浏览器标签小图标
+  language: zh              # 语言
+  features:                 # 开启主题功能
+    - navigation.tabs       # 顶部标签导航
+    - navigation.sections   # 侧边栏分组
+    - navigation.top        # 回到顶部按钮    
+    #- navigation.expand     # 侧边栏默认全部展开    
+    - search.suggest        # 搜索建议
+    - search.highlight      # 搜索结果高亮
+    - content.code.copy     # 代码块复制按钮
+    - content.code.annotate # 代码注释标记    
+  palette:                  # 配色方案
+    - scheme: default       # default: 浅色，slate：深色
+      primary: indigo       # 主色，导航栏、侧边栏、链接底色；
+      accent: blue          # 强调色，hover、按钮、滚动条高亮；
 
-# 开启Mermaid流程图、代码块、表格
+# Markdown 扩展（Mermaid、提示框、代码块、目录锚点都在这里）
 markdown_extensions:
   - toc:
-      permalink: true
-  - pymdownx.highlight:
-      anchor_linenums: true
-  - pymdownx.superfences:
-      custom_fences:
-        - name: mermaid
-          class: mermaid
-          format: !!python/name:pymdownx.superfences.fence_code_format
-  - pymdownx.inlinehilite
-  - pymdownx.snippets
-  - pymdownx.details
+      permalink: true       # 标题后面生成锚点链接
+  - pymdownx.highlight:     # 代码块语法高亮扩展（Pymdown 的高亮，替代基础高亮）
+      anchor_linenums: true # 给代码块的行号带上锚点，点击某一行，浏览器地址栏会带上 `#L5` 这种行号锚，用来分享代码指定行
+  - pymdownx.superfences:   # 增强代码围栏（```）能力
+      custom_fences:        # 自定义围栏类型
+        - name: mermaid     # 识别 ```mermaid 这种代码块
+          class: mermaid    # 给这个块加上 `mermaid` CSS class
+          format: !!python/name:pymdownx.superfences.fence_code_format  # 交给标准渲染回调输出，配合你引入的 mermaid.js，最后渲染成流程图
+  - pymdownx.inlinehilite   # 行内代码高亮
+  - pymdownx.snippets       # 片段引入。可以在 md 文件里导入别的文件内容，适合复用公共片段
+  - pymdownx.details        # 折叠提示块
+  #- admonition              # 提示块 note/warning/info
 
 # 侧边导航目录，在这里新增FAQ
 nav:
   - 首页: index.md
-  - 播放问题:
-    - 上电/POP声: play/pop-noise.md
-    - I2S/PCM时序: play/i2s-clock.md
-  - 录音问题:
-    - 录音杂音底噪: record/record-noise.md
-  - ALSA驱动问题: alsa-probe.md
-  - Test: test.md
+  - JY6311:
+      - 播放问题:
+        - 上电/POP声: play/pop-noise.md
+        - I2S/PCM时序: play/i2s-clock.md
+      - 录音问题:
+        - 录音杂音底噪: record/record-noise.md
+      - ALSA驱动问题: alsa-probe.md
+  - JY6166:
+    - Test: test.md
 
 plugins:
-  - search
+  - search  # 页面顶部搜索框
+  - tags    # 标签功能
