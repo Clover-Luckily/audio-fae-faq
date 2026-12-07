@@ -1,4 +1,6 @@
 site/
 site.zip
+mkdocs-drop.yml
 build_site_and_zip.bat
 Local Preview.txt
+template.md

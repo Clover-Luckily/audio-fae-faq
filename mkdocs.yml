@@ -1,9 +1,11 @@
-site_name: 晶益微音频驱动调试自助平台                                # 页面标题栏、导航栏左上角；浏览器 tab 标题
-site_description: 晶益微音频驱动调试客户自助排查文档                  # 站点描述
+site_name: 晶益微音频调试自助平台                                   # 页面标题栏、导航栏左上角；浏览器 tab 标题
+site_description: 晶益微音频调试客户自助排查文档                     # 站点描述
 site_author: clover-luckily                                     # 作者
 site_url: https://clover-luckily.github.io/audio-fae-faq/       # 站点规范根地址
 copyright: Copyright © 2024 by AMPLORE. All rights reserved     # 版权文字
-
+extra:
+  generator: false                                              # 页面底部显示Made with Material for MkDocs开关
+  
 theme:
   name: material            # 主题：material/readthedocs/mkdocs
   logo: img/logo.png        # 导航栏左上角 logo
@@ -11,9 +13,12 @@ theme:
   language: zh              # 语言
   features:                 # 开启主题功能
     - navigation.tabs       # 顶部标签导航
-    - navigation.sections   # 侧边栏分组
     - navigation.top        # 回到顶部按钮    
-    #- navigation.expand     # 侧边栏默认全部展开    
+    #- navigation.sections   # 侧边栏分组
+    #- navigation.indexes    # 让“概览/分组”可点击展开
+    - navigation.expand     # 默认展开（不想默认展开就删掉这行）
+    - navigation.instant    # 可选：无刷新跳转，体验更顺
+    - navigation.tracking   # 可选：滚动时侧边栏高亮跟随
     - search.suggest        # 搜索建议
     - search.highlight      # 搜索结果高亮
     - content.code.copy     # 代码块复制按钮
@@ -38,19 +43,43 @@ markdown_extensions:
   - pymdownx.snippets       # 片段引入。可以在 md 文件里导入别的文件内容，适合复用公共片段
   - pymdownx.details        # 折叠提示块
   - admonition              # 提示块 note/warning/info
+  - attr_list               # 开启 属性列表​ 扩展
+  - md_in_html              # 允许在 HTML 块里嵌套 Markdown 语法
+  - pymdownx.emoji:         # 启用 emoji 表情​ 扩展，让你在 md 里写 :smile: :warning: :check: 自动变图标
+      emoji_index: !!python/name:material.extensions.emoji.twemoji      # 使用 Twitter Twemoji​ 表情集（Material for MkDocs 推荐），图标风格统一、跨平台一致。
+      emoji_generator: !!python/name:material.extensions.emoji.to_svg   # 把表情渲染成 SVG（而不是 PNG/位图），清晰、可缩放、体积小，Material 主题默认就是 to_svg
 
 # 侧边导航目录，在这里新增FAQ
 nav:
   - 首页: index.md
   - JY6311:
-      - 播放问题:
-        - 上电/POP声: play/pop-noise.md
-        - I2S/PCM时序: play/i2s-clock.md
-      - 录音问题:
-        - 录音杂音底噪: record/record-noise.md
-      - ALSA驱动问题: alsa-probe.md
+      - 概览: jy6311/index.md
+      - ⚙️ 基础配置:
+        - 通用配置: jy6311/base/common_cfg.md
+        - I2S配置: jy6311/base/i2s_cfg.md
+        - 系统时钟配置: jy6311/base/sysclk_cfg.md
+        - 播放基础配置: jy6311/base/play_base_cfg.md
+        - 录音基础配置: jy6311/base/record_base_cfg.md
+      - ▶️ 播放问题:
+        - 播放无声: jy6311/play/no_sound.md
+      - 🎙️ 录音问题:
+        - 录音杂音: jy6311/record/noise.md
+        - 录音开始POP声: jy6311/record/start_pop.md
+      - 🐧 ALSA驱动问题:
+        - hw_params调用失败: jy6311/alsa/hw_params_fail.md
   - JY6166:
-    - Test: test.md
+      - 概览: jy6166/index.md
+      - ⚙️ 基础配置:
+        - 通用配置: jy6166/base/common_cfg.md
+        - I2S配置: jy6166/base/i2s_cfg.md
+        - PDMOUT配置: jy6166/base/pdmout_cfg.md
+        - 系统时钟配置: jy6166/base/sysclk_cfg.md
+        - 录音基础配置: jy6166/base/record_base_cfg.md
+      - 🎙️ 录音问题:
+        - 录音杂音: jy6166/record/noise.md
+        - 录音开始POP声: jy6166/record/start_pop.md
+      - 🐧 ALSA驱动问题:
+        - hw_params调用失败: jy6166/alsa/hw_params_fail.md
 
 plugins:
   - search  # 页面顶部搜索框
