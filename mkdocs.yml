@@ -56,30 +56,36 @@ nav:
       - 概览: jy6311/index.md
       - ⚙️ 基础配置:
         - 通用配置: jy6311/base/common_cfg.md
-        - I2S配置: jy6311/base/i2s_cfg.md
+        - I2S 配置: jy6311/base/i2s_cfg.md
         - 系统时钟配置: jy6311/base/sysclk_cfg.md
         - 播放基础配置: jy6311/base/play_base_cfg.md
         - 录音基础配置: jy6311/base/record_base_cfg.md
+      - 💡 可选配置:
+        - PDMIN 配置: jy6311/option/pdmin_cfg.md
+        - Debug 配置: jy6311/option/debug_cfg.md
       - ▶️ 播放问题:
         - 播放无声: jy6311/play/no_sound.md
       - 🎙️ 录音问题:
         - 录音杂音: jy6311/record/noise.md
-        - 录音开始POP声: jy6311/record/start_pop.md
-      - 🐧 ALSA驱动问题:
-        - hw_params调用失败: jy6311/alsa/hw_params_fail.md
+        - 录音开始稳定过程: jy6311/record/start_stable_process.md
+      - 🐧 ALSA 驱动问题:
+        - hw_params 调用失败: jy6311/alsa/hw_params_fail.md
   - JY6166:
       - 概览: jy6166/index.md
       - ⚙️ 基础配置:
         - 通用配置: jy6166/base/common_cfg.md
-        - I2S配置: jy6166/base/i2s_cfg.md
-        - PDMOUT配置: jy6166/base/pdmout_cfg.md
+        - I2S 配置: jy6166/base/i2s_cfg.md
+        - PDMOUT 配置: jy6166/base/pdmout_cfg.md
         - 系统时钟配置: jy6166/base/sysclk_cfg.md
         - 录音基础配置: jy6166/base/record_base_cfg.md
+      - 💡 可选配置:
+        - PDMIN 配置: jy6166/option/pdmin_cfg.md
+        - Debug 配置: jy6166/option/debug_cfg.md
       - 🎙️ 录音问题:
         - 录音杂音: jy6166/record/noise.md
-        - 录音开始POP声: jy6166/record/start_pop.md
-      - 🐧 ALSA驱动问题:
-        - hw_params调用失败: jy6166/alsa/hw_params_fail.md
+        - 录音开始稳定过程: jy6166/record/start_stable_process.md
+      - 🐧 ALSA 驱动问题:
+        - hw_params 调用失败: jy6166/alsa/hw_params_fail.md
 
 plugins:
   - search  # 页面顶部搜索框
