@@ -1,7 +1,7 @@
 # JY6311 音频调试 FAQ
 
 > 快速定位 JY6311 在**播放 / 录音 / ALSA 驱动**中的常见问题。  
-> 若您遇到的问题仍未能解决，请联系我们获取专业技术支持，联系方式见 [本平台首页](../index.md) 底部。
+> 若您遇到的问题仍未能解决，请[联系我们](../index.md)获取专业技术支持。
 
 ---
 
@@ -34,6 +34,7 @@
 
 ## 📚 按模块浏览
 
+<a id="base_cfg"></a>
 ### ⚙️ 基础配置
 
 | 文档 | 解决什么问题 |
@@ -54,14 +55,32 @@
 
 | 文档 | 解决什么问题 |
 |------|-------------|
+| [播放音量配置](option/play_vol_cfg.md) | 播放音量配置 |
+| [录音音量配置](option/record_vol_cfg.md) | 录音音量配置 |
+| [播放EQ/DRC配置](option/play_eq_drc_cfg.md) | 播放EQ/DRC配置 |
+| [录音EQ/DRC配置](option/record_eq_drc_cfg.md) | 录音EQ/DRC配置 |
 | [PDMIN 配置](option/pdmin_cfg.md) | PDMIN 接口配置 |
 | [Debug 配置](option/debug_cfg.md) | Debug 内部数据配置 |
+| [打印寄存器配置](option/printf_registers.md) | 打印寄存器配置 |
+| [Loopback 配置](option/loopback_cfg.md) | Loopback配置 |
+| [Chip_ID 读取](option/chip_id.md) | 读取 jy6311 的芯片ID |
+| [休眠配置](option/sleep.md) | 休眠配置 |
+
+<a id="stop_cfg"></a>
+### ⏹️ 停止配置
+
+| 文档 | 解决什么问题 |
+|------|-------------|
+| [停止播放配置](stop/play_stop_cfg.md) | 停止播放配置 |
+| [停止录音配置](stop/record_stop_cfg.md) | 停止录音配置 |
+| [通用反向配置](stop/common_deinit_cfg.md) | 通用反向配置 |
 
 ### ▶️ 播放问题
 
 | 文档 | 解决什么问题 |
 |------|-------------|
 | [播放无声](play/no_sound.md) | 寄存器配置正常且I2S 有数据但喇叭没声音 |
+| [短促音频播放无声](play/briefness_no_sound.md) | 播放一些短促的音频如按键音没有声音 |
 
 ### 🎙️ 录音问题
 
@@ -69,6 +88,11 @@
 |------|-------------|
 | [录音杂音](record/noise.md) | 录音有数据但声音异常、有杂音等 |
 | [录音开始稳定过程](record/start_stable_process.md) | 录音开始存在一小段缓慢建立稳定过程，后续录音正常 |
+
+### 📋 产品方案
+| 文档 | 解决什么问题 |
+|------|-------------|
+| [对讲机方案调试指南](product/interphone.md) | 对讲机方案音频通路增益及噪声抑制配置 |
 
 ### 🐧 ALSA 驱动问题
 

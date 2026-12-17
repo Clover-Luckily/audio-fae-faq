@@ -1,7 +1,7 @@
 # JY6166 音频调试 FAQ
 
 > 快速定位 JY6166 在**录音 / ALSA 驱动**中的常见问题。  
-> 若您遇到的问题仍未能解决，请联系我们获取专业技术支持，联系方式见 [本平台首页](../index.md) 底部。
+> 若您遇到的问题仍未能解决，请[联系我们](../index.md)获取专业技术支持。
 
 ---
 
@@ -27,6 +27,7 @@
 
 ## 📚 按模块浏览
 
+<a id="base_cfg"></a>
 ### ⚙️ 基础配置
 
 | 文档 | 解决什么问题 |
@@ -44,8 +45,20 @@
 
 | 文档 | 解决什么问题 |
 |------|-------------|
+| [录音音量配置](option/record_vol_cfg.md) | 录音音量配置 |
 | [PDMIN 配置](option/pdmin_cfg.md) | PDMIN 接口配置 |
 | [Debug 配置](option/debug_cfg.md) | Debug 内部数据配置 |
+| [打印寄存器配置](option/printf_registers.md) | 打印寄存器配置 |
+| [Chip_ID 读取](option/chip_id.md) | 读取 jy6166 的芯片ID |
+| [休眠配置](option/sleep.md) | 休眠配置 |
+
+<a id="stop_cfg"></a>
+### ⏹️ 停止配置
+
+| 文档 | 解决什么问题 |
+|------|-------------|
+| [停止录音配置](stop/record_stop_cfg.md) | 停止录音配置 |
+| [通用反向配置](stop/common_deinit_cfg.md) | 通用反向配置 |
 
 ### 🎙️ 录音问题
 

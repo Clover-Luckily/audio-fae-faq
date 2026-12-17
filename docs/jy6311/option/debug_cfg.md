@@ -27,8 +27,6 @@ jy6311 内部集成了一个 **Debug 模块**，支持播放/录音固定常量�
 	
 	此面描述均以 16bit 为例，即 `0xA5A5` / `0x1234`，请知悉。
 
----
-
 ## 具体配置
 
 <a id="play_debug_cfg"></a>
@@ -48,13 +46,14 @@ jy6311 内部集成了一个 **Debug 模块**，支持播放/录音固定常量�
 
 **驱动配置示例**
 ```c
-// 在调用 jy6311_play_start 接口之前配置即可
+// 在调用 jy6311_play_start / jy6311_multichips_play_start 接口之前配置即可
 __JY6311_DebugSel_DAC(JY6311_I2C_ADDR);							// Debug 模块选择 DAC
 __JY6311_DebugPat_Set(JY6311_I2C_ADDR, JY6311_DBG_PAT_0dB_Sin);	// Debug Pattern 选择 0dB_Sin
 __JY6311_Debug_En(JY6311_I2C_ADDR);								// Debug 使能
 ```
 
----
+!!! warning "请注意"
+	使用 DAC Debug 模式时，请确保 DAC 数字音量配置为默认 0dB，并关闭 EQ/DRC 模块，否则 Debug 模式常量数据经过这些模块处理后数据会发生改变。
 
 <a id="record_debug_cfg"></a>
 ### 2. 录音 Debug 配置
@@ -74,14 +73,15 @@ __JY6311_Debug_En(JY6311_I2C_ADDR);								// Debug 使能
 
 **驱动配置示例**
 ```c
-// 在调用 jy6311_record_start 接口之前配置即可
+// 在调用 jy6311_record_start / jy6311_multichips_record_start 接口之前配置即可
 __JY6311_ADC_HPF_Dis(JY6311_I2C_ADDR);							// ADC HPF 失能
 __JY6311_DebugPat_Set(JY6311_I2C_ADDR, JY6311_DBG_PAT_0x1234);	// Debug Pattern 选择 0x1234
 __JY6311_DebugSel_ADC(JY6311_I2C_ADDR);							// Debug 模块选择 ADC
 __JY6311_Debug_En(JY6311_I2C_ADDR);								// Debug 使能
 ```
 
----
+!!! warning "请注意"
+	使用 ADC Debug 模式时，请确保 ADC 数字音量配置为默认 0dB，并关闭 HPF/EQ/DRC 模块 (其中 HPF 模块在上面描述已要求关闭)，否则 Debug 模式常量数据经过这些模块处理后数据会发生改变。
 
 ### 3. 寄存器速查
 

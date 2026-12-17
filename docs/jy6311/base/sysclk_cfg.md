@@ -2,7 +2,7 @@
 
 ## 简介
 
-- 此页介绍 jy6311 的系统时钟配置，对应驱动中的 `jy6311_sysclk_cfg` 接口配置中的必须配置项；
+- 此页介绍 jy6311 的系统时钟配置，对应驱动中的 `jy6311_sysclk_cfg` / `jy6311_multichips_sysclk_cfg` 接口配置中的必须配置项；
 - 必须确保此配置正确后，芯片才能正常工作。
 
 ## 具体配置
@@ -37,7 +37,7 @@
 | PLL 倍频参数P | 寄存器 `0x04` 的 `bit[4, 0]` | 配置 PLL 倍频参数P | 是 |
 | PLL 倍频参数M | 寄存器 `0x06` 的 `bit[3, 0]` | 配置 PLL 倍频参数M | 是 |
 
-其中PLL倍频参数`N、P、M`请根据采样率系列(48K/44.1K)及输入的时钟源频率参考jy6311 Datasheet中关于PLL章节的两个系列配置表格进行查找配置(若查找不到请参考附近的频率点并根据计算公式进行计算配置或联系我们进行技术支持)；
+其中PLL倍频参数`N、P、M`请根据采样率系列(48K/44.1K)及输入的时钟源频率参考jy6311 Datasheet中关于PLL章节的两个系列配置表格进行查找配置(若查找不到请参考附近的频率点并根据计算公式进行计算配置或[联系我们](../../index.md)进行技术支持)；
 
 > *为了让 PLL 工作在最做优状态，当PLL输入时钟源的频率为 256K 或者 6M 时，请把寄存器 `0x03` 的 `bit[7, 6]` 配为0，否则保留默认值1即可.*
 
@@ -101,13 +101,15 @@ LRCK_DIV = BCLK / LRCK = 通道数 × Slot宽度 = 2 × 16 = 32
 
 根据以上分析，我们需要配置的寄存器如下：
 
-- DAC 的采样率配为 48K：寄存器 `0x0C` 的 `bit[2, 0]` 配为 5；
-- DAC 的过采样率 OSR 配为 128：寄存器 `0x0E` 的 `bit[5, 4]` 配为 2；
-- DAC 的 DAC_DIV 配为 2：寄存器 `0x0E` 的 `bit[3, 0]` 配为 1；
-- SYSCLK 源选择 MCLK：寄存器 `0x0A` 的 `bit[2, 1]` 配为 0；
-- SYSCLK 使能：寄存器 `0x0A` 的 `bit0` 配为 1；
-- BCLK 的分频比配置为8：寄存器 `0x11` 的 `bit[3, 0]` 配为5；
-- LRCK 的分频比配置为32：寄存器 `0x12` 配为31；
+| 配置项 | 对应寄存器 | 配置值 |
+|-------|------------|-----|
+| DAC 的采样率配为 48K  | 寄存器 `0x0C` 的 `bit[2, 0]` | 配为 5 |
+| DAC 的过采样率 OSR 配为 128  | 寄存器 `0x0E` 的 `bit[5, 4]` | 配为 2 |
+| DAC 的 DAC_DIV 配为 2  | 寄存器 `0x0E` 的 `bit[3, 0]` | 配为 1 |
+| SYSCLK 源选择 MCLK  | 寄存器 `0x0A` 的 `bit[2, 1]` | 配为 0 |
+| SYSCLK 使能  | 寄存器 `0x0A` 的 `bit0` | 配为 1 |
+| BCLK 的分频比配置为8  | 寄存器 `0x11` 的 `bit[3, 0]` | 配为5 |
+| LRCK 的分频比配置为32  | 寄存器 `0x12` | 配为31 |
 
 对应驱动配置示例如下：
 
@@ -119,7 +121,17 @@ sysclk_cfg.play_smp_rate = JY6311_USER_SR_48K;			// 播放采样率为 48K
 sysclk_cfg.rec_smp_rate = JY6311_USER_SR_NONE;			// 不使用录音功能，录音采样率参数配置为 None(0)
 sysclk_cfg.work_mode = JY6311_ADDA_WORK_MODE_NORMAL;	// 正常配置为默认 Normal 模式即可
 sysclk_cfg.i2s_lrck_period = 32;						// I2S 作主，需配置此参数，即 LRCK_DIV，32
+
+// 单颗芯片配置
 jy6311_sysclk_cfg(JY6311_I2C_ADDR, &sysclk_cfg);
+
+static const uint8_t jy6311_i2c_addrs[] = {
+    JY6311_I2C_ADDR_0,
+    JY6311_I2C_ADDR_1,
+};
+
+// 多颗芯片配置
+jy6311_multichips_sysclk_cfg(jy6311_i2c_addrs, JY6311_ARRAY_SIZE(jy6311_i2c_addrs), &sysclk_cfg);
 ```
 
 **2. 只使用 ADC 录音 16K 采样率音频， extclk 通过 BCLK 引脚供 1.024M 时钟（I2S作从）：**
@@ -135,11 +147,13 @@ extclk / ADC_DCLK = 1.024M / 1.04M = 1
 
 根据以上分析，我们需要配置的寄存器如下：
 
-- ADC 的采样率配为 16K：寄存器 `0x0C` 的 `bit[6, 4]` 配为 2；
-- ADC 的过采样率 OSR 配为 64：寄存器 `0x0D` 的 `bit[5, 4]` 配为 1；
-- ADC 的 ADC_DIV 配为 1：寄存器 `0x0D` 的 `bit[3, 0]` 配为 0；
-- SYSCLK 源选择 BCLK：寄存器 `0x0A` 的 `bit[2, 1]` 配为 1；
-- SYSCLK 使能：寄存器 `0x0A` 的 `bit0` 配为 1；
+| 配置项 | 对应寄存器 | 配置值 |
+|-------|------------|-----|
+| ADC 的采样率配为 16K | 寄存器 `0x0C` 的 `bit[6, 4]` | 配为 2 |
+| ADC 的过采样率 OSR 配为 64 | 寄存器 `0x0D` 的 `bit[5, 4]` | 配为 1 |
+| ADC 的 ADC_DIV 配为 1 | 寄存器 `0x0D` 的 `bit[3, 0]` | 配为 0 |
+| SYSCLK 源选择 BCLK | 寄存器 `0x0A` 的 `bit[2, 1]` | 配为 1 |
+| SYSCLK 使能 | 寄存器 `0x0A` 的 `bit0` | 配为 1 |
 
 对应驱动配置示例如下：
 
@@ -151,7 +165,17 @@ sysclk_cfg.play_smp_rate = JY6311_USER_SR_NONE;			// 不使用播放功能，播
 sysclk_cfg.rec_smp_rate = JY6311_USER_SR_16K;			// 录音采样率为 16K
 sysclk_cfg.work_mode = JY6311_ADDA_WORK_MODE_NORMAL;	// 正常配置为默认 Normal 模式即可
 sysclk_cfg.i2s_lrck_period = 0;							// I2S 作从，无需配置此参数，保留默认值 0
+
+// 单颗芯片配置
 jy6311_sysclk_cfg(JY6311_I2C_ADDR, &sysclk_cfg);
+
+static const uint8_t jy6311_i2c_addrs[] = {
+    JY6311_I2C_ADDR_0,
+    JY6311_I2C_ADDR_1,
+};
+
+// 多颗芯片配置
+jy6311_multichips_sysclk_cfg(jy6311_i2c_addrs, JY6311_ARRAY_SIZE(jy6311_i2c_addrs), &sysclk_cfg);
 ```
 
 **3. 同时使用 ADC/DAC 进行播放/录音 16K 采样率音频， extclk 通过 BCLK 引脚供 1.024M 时钟（I2S作从）：**
@@ -173,24 +197,23 @@ DAC_DIV = SYSCLK / DAC_DCLK = 6.144M / 2.048M = 3
 
 根据以上分析，我们需要配置的寄存器如下：
 
-- DAC 的采样率配为 16K：寄存器 `0x0C` 的 `bit[2, 0]` 配为 2；
-- DAC 的过采样率 OSR 配为 128：寄存器 `0x0E` 的 `bit[5, 4]` 配为 2；
-- DAC 的 DAC_DIV 配为 3：寄存器 `0x0E` 的 `bit[3, 0]` 配为 2；
-
-- ADC 的采样率配为 16K：寄存器 `0x0C` 的 `bit[6, 4]` 配为 2；
-- ADC 的过采样率 OSR 配为 64：寄存器 `0x0D` 的 `bit[5, 4]` 配为 1；
-- ADC 的 ADC_DIV 配为 6：寄存器 `0x0D` 的 `bit[3, 0]` 配为 4；
-
-- PLL 时钟源选择BCLK：寄存器 `0x0A` 的 `bit4` 配为1；
-- PLL 的倍频参数N配为96：寄存器 `0x05` 配为95；
-- PLL 的倍频参数P配为1：寄存器 `0x04` 配为0；
-- PLL 的倍频参数M配为16：寄存器 `0x06` 配为8；
-- PLL 时钟使能：寄存器 `0x0A` 的 `bit3` 配为1；
-- PLL LDO 电路使能：寄存器 `0x03` 的 `bit1` 配为1；
-- PLL 电路使能：寄存器 `0x03` 的 `bit0` 配为1；
-
-- SYSCLK 源选择 PLL：寄存器 `0x0A` 的 `bit[2, 1]` 配为 2；
-- SYSCLK 使能：寄存器 `0x0A` 的 `bit0` 配为 1；
+| 配置项 | 对应寄存器 | 配置值 |
+|-------|------------|-----|
+| DAC 的采样率配为 16K | 寄存器 `0x0C` 的 `bit[2, 0]` | 配为 2 |
+| DAC 的过采样率 OSR 配为 128 | 寄存器 `0x0E` 的 `bit[5, 4]` | 配为 2 |
+| DAC 的 DAC_DIV 配为 3 | 寄存器 `0x0E` 的 `bit[3, 0]` | 配为 2 |
+| ADC 的采样率配为 16K | 寄存器 `0x0C` 的 `bit[6, 4]` | 配为 2 |
+| ADC 的过采样率 OSR 配为 64 | 寄存器 `0x0D` 的 `bit[5, 4]` | 配为 1 |
+| ADC 的 ADC_DIV 配为 6 | 寄存器 `0x0D` 的 `bit[3, 0]` | 配为 4 |
+| PLL 时钟源选择BCLK | 寄存器 `0x0A` 的 `bit4` | 配为1 |
+| PLL 的倍频参数N配为96 | 寄存器 `0x05` | 配为95 |
+| PLL 的倍频参数P配为1 | 寄存器 `0x04` | 配为0 |
+| PLL 的倍频参数M配为16 | 寄存器 `0x06` | 配为8 |
+| PLL 时钟使能 | 寄存器 `0x0A` 的 `bit3` | 配为1 |
+| PLL LDO 电路使能 | 寄存器 `0x03` 的 `bit1` | 配为1 |
+| PLL 电路使能 | 寄存器 `0x03` 的 `bit0` | 配为1 |
+| SYSCLK 源选择 PLL | 寄存器 `0x0A` 的 `bit[2, 1]` | 配为 2 |
+| SYSCLK 使能 | 寄存器 `0x0A` 的 `bit0` | 配为 1 |
 
 对应驱动配置示例如下：
 
@@ -202,5 +225,15 @@ sysclk_cfg.play_smp_rate = JY6311_USER_SR_16K;			// 播放采样率为 16K
 sysclk_cfg.rec_smp_rate = JY6311_USER_SR_16K;			// 录音采样率为 16K
 sysclk_cfg.work_mode = JY6311_ADDA_WORK_MODE_NORMAL;	// 正常配置为默认 Normal 模式即可
 sysclk_cfg.i2s_lrck_period = 0;							// I2S 作从，无需配置此参数，保留默认值 0
+
+// 单颗芯片配置
 jy6311_sysclk_cfg(JY6311_I2C_ADDR, &sysclk_cfg);
+
+static const uint8_t jy6311_i2c_addrs[] = {
+    JY6311_I2C_ADDR_0,
+    JY6311_I2C_ADDR_1,
+};
+
+// 多颗芯片配置
+jy6311_multichips_sysclk_cfg(jy6311_i2c_addrs, JY6311_ARRAY_SIZE(jy6311_i2c_addrs), &sysclk_cfg);
 ```

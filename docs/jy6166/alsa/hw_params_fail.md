@@ -9,9 +9,7 @@ jy6166 don't support slot width[0].
 ```
 
 !!! note "联系我们"
-    若经过此页分析排查后问题仍未能解决，请联系我们获取专业技术支持，联系方式见 [本平台首页](../../index.md) 底部。
-
----
+    若经过此页分析排查后问题仍未能解决，请[联系我们](../../index.md)获取专业技术支持。
 
 ## 原因分析
 
@@ -25,8 +23,6 @@ jy6166 ALSA 驱动中的 `slot` 个数和 `slot_width` 需要在 **machine 层�
 | 根因 | machine 层未调用 `set_tdm_slot`，`slot` / `slot_width` 保持默认值 `0` |
 | 修复方向 | 在 machine 层调用 `set_tdm_slot` 显式配置 `slots` 和 `slot_width` |
 
----
-
 ## 解决方法
 
 ### 方法一：在 machine 层调用 `set_tdm_slot`（推荐）
@@ -34,7 +30,7 @@ jy6166 ALSA 驱动中的 `slot` 个数和 `slot_width` 需要在 **machine 层�
 !!! tip "推荐使用"
     此方法通用，推荐优先使用。
 
-在 **machine 层驱动** 中调用 `set_tdm_slot` 接口进行配置即可，参考代码如下：
+在 **machine 层驱动** 的 `hw_params` 接口实现中调用 `set_tdm_slot` 接口进行配置即可，参考代码如下：
 
 ```c
 for_each_rtd_codec_dais(rtd, i, codec_dai) {
@@ -50,8 +46,6 @@ for_each_rtd_codec_dais(rtd, i, codec_dai) {
 ```
 
 **关键点**：通过 `dais->slots` 和 `dais->slot_width` 传入实际配置值，避免 `slot_width` 为 `0`。
-
----
 
 ### 方法二：在 `jy6166_hw_params` 中手动调用（不推荐）
 
